@@ -3,53 +3,227 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team Bio</title>
-    <link rel="stylesheet" href="styles.css"> <!-- Link to external CSS file -->
+    <title>Meet Our Team</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header>
-    <h1>Meet Our Team</h1>
-    <!-- Example team logo -->
-    <img src="img/team-logo.png" alt="Team Logo" class="team-logo">
+<div class="noise"></div>
+<div class="gradient-orb orb-1"></div>
+<div class="gradient-orb orb-2"></div>
+<div class="gradient-orb orb-3"></div>
 
-    <!-- Navigation menu to switch between sections -->
-    <nav>
-        <button onclick="showSection('bios')">Team Bios</button>
-        <button onclick="showSection('vision')">Team Vision</button>
-    </nav>
+<header>
+    <div class="header-inner">
+        <div class="logo-area">
+            <div class="logo-placeholder">
+                <img src="img/Screenshot%202026-04-29%20at%203.53.31%E2%80%AFPM.png" alt="Team Logo" class="header-logo">
+            </div>
+            <div class="brand-text">
+                <h1 class="brand-name">Team Z</h1>
+            </div>
+        </div>
+        <nav>
+            <button class="nav-btn active" onclick="showSection('bios', this)">
+                <span class="nav-icon">✦</span> Team Bios
+            </button>
+            <button class="nav-btn" onclick="showSection('vision', this)">
+                <span class="nav-icon">◎</span> Our Vision
+            </button>
+        </nav>
+    </div>
+    <div class="header-ticker">
+        <div class="ticker-track">
+            <span>Introducing</span><span>·</span>
+            <span>Team</span><span>·</span>
+            <span>Z</span><span>·</span>
+            <span>Introducing</span><span>·</span>
+            <span>Team</span><span>·</span>
+            <span>Z</span><span>·</span>
+            <span>Introducing</span><span>·</span>
+            <span>Team</span><span>·</span>
+            <span>Z</span><span>·</span>
+            <span>Introducing</span><span>·</span>
+            <span>Team</span><span>·</span>
+            <span>Z</span><span>·</span>
+            <span>Introducing</span><span>·</span>
+            <span>Team</span><span>·</span>
+            <span>Z</span><span>·</span>
+            <span>Introducing</span><span>·</span>
+            <span>Team</span><span>·</span>
+            <span>Z</span><span>·</span>
+            <span>Introducing</span><span>·</span>
+            <span>Team</span><span>·</span>
+            <span>Z</span><span>·</span>
+            <span>Introducing</span><span>·</span>
+            <span>Team</span><span>·</span>
+            <span>Z</span><span>·</span>
+        </div>
+    </div>
 </header>
 
-<!-- Team bios section (default section) -->
-<div id="bios" class="container">
-    <!-- Each card represents an individual team member -->
-    <div class="card">
-        <h2>John Doe</h2>
-        <p>Frontend Developer</p>
-        <button onclick="toggleBio('bio1')">Show Bio</button>
-        <p id="bio1" class="bio">John is a skilled frontend developer with 5 years of experience in creating responsive web applications.</p>
-    </div>
-    <div class="card">
-        <h2>Jane Smith</h2>
-        <p>Backend Developer</p>
-        <button onclick="toggleBio('bio2')">Show Bio</button>
-        <p id="bio2" class="bio">Jane is a backend developer specializing in server-side logic and database management.</p>
-    </div>
-    <div class="card">
-        <h2>Emily Johnson</h2>
-        <p>UI/UX Designer</p>
-        <button onclick="toggleBio('bio3')">Show Bio</button>
-        <p id="bio3" class="bio">Emily is a UI/UX designer with a passion for creating user-friendly interfaces.</p>
-    </div>
-</div>
+<main>
 
-<!-- Team vision/mission statement section (hidden by default) -->
-<div id="vision" class="container" style="display: none;">
-    <h2>Our Mission Statement</h2>
-    <p>We strive to create a collaborative, inclusive, and innovative environment where team members feel empowered to push boundaries and achieve excellence in their craft. Our mission is to deliver high-quality solutions that meet and exceed our clients' expectations.</p>
-</div>
+<section id="bios" class="section active">
+    <div class="section-header">
+        <p class="section-eyebrow">The People</p>
+        <h2 class="section-title">Meet Our <em>Crew</em></h2>
+    </div>
 
-<script src="script.js"></script> <!-- Link to external JavaScript file -->
+    <div class="cards-grid">
 
+        <div class="card" style="--card-accent: #ff6b6b; --delay: 0s;">
+            <div class="card-number">01</div>
+            <div class="card-img-wrap">
+                 <img src="img/Lizzie.webp" alt="Kristen Lai">
+            </div>
+            <div class="card-body">
+                <p class="card-role">Developer</p>
+                <h3 class="card-name">Kristen Lai</h3>
+                <button class="bio-toggle" onclick="toggleBio('bio1', this)">
+                    <span class="toggle-text">Read Bio</span>
+                    <span class="toggle-arrow">↓</span>
+                </button>
+                <div id="bio1" class="bio">
+                    <p>Kristen is the logic engine of the team, turning abstract concepts into clean, functional code with the precision of a master architect. Whether she's navigating complex backends or fine-tuning a seamless user interface, she thrives on solving the "unsolvable" puzzles of software development. Driven by a love for elegant syntax and efficient systems, Kristen ensures that every project isn't just operational — it's built to scale.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="--card-accent: #ffd166; --delay: 0.1s;">
+    <div class="card-number">02</div>
+    <div class="card-img-wrap">
+        <img src="img/Winnie.webp" alt="Uriel Leon-Galarza">
+    </div>
+    <div class="card-body">
+        <p class="card-role">Product Manager</p>
+        <h3 class="card-name">Uriel Leon-Galarza</h3>
+        <button class="bio-toggle" onclick="toggleBio('bio2', this)">
+            <span class="toggle-text">Read Bio</span>
+            <span class="toggle-arrow">↓</span>
+        </button>
+        <div id="bio2" class="bio">
+            <p>Uriel acts as the bridge between ambitious vision and technical reality, keeping the team's momentum centered on the finish line. With a keen eye for market needs and a knack for streamlining workflows, he translates high-level goals into actionable roadmaps that keep everyone in sync. Uriel's approach combines strategic foresight with a steady hand, ensuring every feature delivers maximum value.</p>
+            </div>
+        </div>
+    </div>
+
+        <div class="card" style="--card-accent: #06d6a0; --delay: 0.2s;">
+            <div class="card-number">03</div>
+            <div class="card-img-wrap">
+                 <img src="img/Alex.webp" alt="Jason Nyamadi">
+            </div>
+            <div class="card-body">
+                <p class="card-role">Designer</p>
+                <h3 class="card-name">Jason Nyamadi</h3>
+                <button class="bio-toggle" onclick="toggleBio('bio3', this)">
+                    <span class="toggle-text">Read Bio</span>
+                    <span class="toggle-arrow">↓</span>
+                </button>
+                <div id="bio3" class="bio">
+                    <p>Jason is the visual storyteller who transforms user requirements into intuitive, high-fidelity experiences. He believes that great design is felt rather than just seen, focusing on the intersection of aesthetic beauty and effortless usability. By balancing bold creativity with a deep understanding of user psychology, Jason crafts interfaces that don't just look stunning — they guide every interaction naturally.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card--featured" style="--card-accent: #a78bfa; --delay: 0.3s;">
+            <div class="card-number">04</div>
+            <div class="card-img-wrap">
+                 <img src="img/Grogg.webp" alt="Jason Nyamadi">
+            </div>
+            <div class="card-body">
+                <p class="card-role">Scrum Master</p>
+                <h3 class="card-name">Vansh Pathak</h3>
+                <button class="bio-toggle" onclick="toggleBio('bio4', this)">
+                    <span class="toggle-text">Read Bio</span>
+                    <span class="toggle-arrow">↓</span>
+                </button>
+                <div id="bio4" class="bio">
+                    <p>Vansh keeps the gears turning and the team aligned. As Scrum Master, he fosters a culture of transparency, accountability, and continuous improvement — removing blockers before they become walls and facilitating rituals that actually energize the team. He's the calm at the center of every sprint storm, ensuring delivery never comes at the cost of quality or morale.</p>
+                    <div class="gallery">
+                        <div class="gallery-label">📸 Highlights</div>
+                        <div class="gallery-grid">
+                            <div class="gallery-img-wrap">
+                                <img src="img/images.png" alt="Vansh - Photo 1" onerror="this.parentElement.classList.add('img-fallback')">
+                            </div>
+                            <div class="gallery-img-wrap">
+                                <img src="img/Lego_&_Lego_Duplo_by_Christian_Ursilva.jpg" alt="Vansh - Photo 2" onerror="this.parentElement.classList.add('img-fallback')">
+                            </div>
+                            <div class="gallery-img-wrap">
+                                <img src="img/Videogame.png" alt="Vansh - Photo 3" onerror="this.parentElement.classList.add('img-fallback')">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="vision" class="section">
+    <div class="vision-layout">
+
+        <div class="vision-block vision-mission">
+            <div class="vision-tag">◈ Mission Statement</div>
+            <h2 class="vision-title">What We <em>Stand For</em></h2>
+            <p class="vision-body">To build a seamless digital ordering experience that bridges the gap between customers and restaurant operations.</p>
+            <p class="vision-body">We deliver a platform that empowers guests with real-time transparency and flexible ordering, while giving managers and staff the tools they need to operate smarter, backed by clean code, clear communication, and a commitment to shipping features that matter.</p>
+        </div>
+
+        <div class="vision-divider"></div>
+
+        <div class="vision-block vision-rules">
+            <div class="vision-tag">◎ Team Rules</div>
+            <h2 class="vision-title">How We <em>Operate</em></h2>
+            <ul class="rules-list">
+                <li class="rule-item">
+                    <span class="rule-num">01</span>
+                    <div>
+                        <strong>Commitment to Sprint Goals</strong>
+                        <p>Every member commits to completing their assigned story points, such as those for "Menu Creation" or "Payment Processing," within the designated sprint timeframe to ensure a functional MVP.</p>
+                    </div>
+                </li>
+                <li class="rule-item">
+                    <span class="rule-num">02</span>
+                    <div>
+                        <strong>Courage to Speak Up</strong>
+                        <p>Members are expected to have the courage to admit when a technical task, like the API backend or database integration, is more difficult than anticipated so the team can adjust early.</p>
+                    </div>
+                </li>
+                <li class="rule-item">
+                    <span class="rule-num">03</span>
+                    <div>
+                        <strong>Focus on Deliverables</strong>
+                        <p>During development phases, the team will maintain focus strictly on the features defined in the Product Backlog, avoiding "scope creep" to ensure the core ordering system remains the priority.</p>
+                    </div>
+                </li>
+                <li class="rule-item">
+                    <span class="rule-num">04</span>
+                    <div>
+                        <strong>Openness in Progress</strong>
+                        <p>All work must be pushed to the GitHub repository frequently; each member is required to have at least one commit to maintain transparency and provide proof of contribution.</p>
+                    </div>
+                </li>
+                <li class="rule-item">
+                    <span class="rule-num">05</span>
+                    <div>
+                        <strong>Respect for Roles</strong>
+                        <p>The team will respect the authority of the Product Owner regarding feature priority and the guidance of the Scrum Master regarding the development process and meeting structures.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+
+<script src="script.js"></script>
 </body>
 </html>

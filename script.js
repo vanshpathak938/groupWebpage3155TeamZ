@@ -1,33 +1,57 @@
-/**
- * Toggles the display of an individual team member's bio
- * @param {string} bioId - The ID of the bio section to show or hide
- */
-function toggleBio(bioId) {
+function toggleBio(bioId, btn) {
     const bio = document.getElementById(bioId);
-    // Toggle between showing and hiding the bio section
-    if (bio.style.display === "none" || bio.style.display === "") {
-        bio.style.display = "block";
+    const isOpen = bio.classList.contains('open');
+
+    if (isOpen) {
+        bio.classList.remove('open');
+        bio.style.display = 'none';
+        btn.classList.remove('open');
+        btn.querySelector('.toggle-text').textContent = 'Read Bio';
     } else {
-        bio.style.display = "none";
+        bio.style.display = 'block';
+        bio.classList.add('open');
+        btn.classList.add('open');
+        btn.querySelector('.toggle-text').textContent = 'Hide Bio';
     }
 }
 
-/**
- * Shows the specified section ('bios' or 'vision') and hides the other
- * @param {string} sectionId - The ID of the section to display
- */
-function showSection(sectionId) {
-    const biosSection = document.getElementById("bios");
-    const visionSection = document.getElementById("vision");
+function showSection(sectionId, btn) {
+    document.querySelectorAll('.section').forEach(s => {
+        s.classList.remove('active');
+        s.style.display = 'none';
+    });
 
-    // Display the bios section and hide the vision section
-    if (sectionId === "bios") {
-        biosSection.style.display = "flex";
-        visionSection.style.display = "none";
-    }
-    // Display the vision section and hide the bios section
-    else if (sectionId === "vision") {
-        biosSection.style.display = "none";
-        visionSection.style.display = "block";
-    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+    const target = document.getElementById(sectionId);
+    target.style.display = 'block';
+    setTimeout(() => target.classList.add('active'), 10);
+
+    if (btn) btn.classList.add('active');
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    cards.forEach(card => observer.observe(card));
+
+    const ruleItems = document.querySelectorAll('.rule-item');
+    const ruleObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    ruleItems.forEach(item => ruleObserver.observe(item));
+});
